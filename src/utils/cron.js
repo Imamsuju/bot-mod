@@ -15,8 +15,8 @@ module.exports = {
         });
     },
     happyBirthdayTask: function(client, config) {
-        // Runs every day at 05:00 WIB
-        cron.schedule('0 5 * * *', async () => {
+        // Runs every day at 10:10
+        cron.schedule('10 10 * * *', async () => {
             // Implementation for birthday greetings
             const rawData = fs.readFileSync('./src/db/ultah.json');
             const birthdays = JSON.parse(rawData);
@@ -31,6 +31,9 @@ module.exports = {
             if (!channel) return;
 
             for (const [userId, bday] of Object.entries(birthdays)) {
+                if (userId === config.creatorId) {
+                    channel.send(`Happy Birthday Master <@${userId}>! 🎉🎂, For you, this is my special present https://www.instagram.com/reel/DefwL6ChTpM/?bqrl=MWh3dzBvbGJidWp5Yw==`);
+                } else 
                 if (bday === currentDate) {
                     channel.send(`Happy Birthday to <@${userId}>! 🎉🎂\nAs Always https://youtu.be/KnJ7oeJzXyo?si=dxxMIJF4pnMn2e8c\nSemoga sehat selalu dan diberi kemudahan dalam setiap langkah kehidupan 🙏`);
                 }
